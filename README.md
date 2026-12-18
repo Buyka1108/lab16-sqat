@@ -59,3 +59,35 @@ EP болон BVA тестээр нийт 3 ялгаатай алдаа илрү
 - [GREEN тестийн үр дүн](results/mvn-verify-fixed.txt)
 - [Main branch protection](results/direct-push-rejected.txt)
 
+
+## Mutation Testing — PIT
+
+| Үзүүлэлт | Starter | PR #2 BEFORE | PR #2 AFTER |
+|---|---:|---:|---:|
+| JUnit тест | 8 | 41 | 41 |
+| Generated mutants | 31 | 31 | 31 |
+| Killed mutants | 23 | 31 | 31 |
+| Survived mutants | 8 | 0 | 0 |
+| Mutation score | 74% | 100% | 100% |
+| Line coverage | 100% | 100% | 100% |
+| Test strength | 74% | 100% | 100% |
+
+### Surviving mutant шинжилгээ
+
+Starter төслийн mutation score 74% байсан.
+PR #1-д EP болон BVA аргад тулгуурласан 33 шинэ тест
+нэмж, гурван алдааг зассан.
+
+PR #2-ийн BEFORE хэмжилтээр 31 mutant бүгд устсан.
+Surviving mutant 0 байсан тул нэмэлт mutant-killing
+тест бичих шаардлага гараагүй.
+
+AFTER хэмжилтийг код болон тестийг өөрчлөхгүйгээр
+дахин ажиллуулж үр дүнг баталгаажуулсан.
+
+Нотолгоо:
+
+- [PIT Starter](results/pit-start.txt)
+- [PIT Before](results/pit-before.txt)
+- [PIT After](results/pit-after.txt)
+
