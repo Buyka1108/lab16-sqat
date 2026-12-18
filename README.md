@@ -1,5 +1,10 @@
 # Лаб 16 — Эцсийн нэгтгэсэн даалгавар
 
+**Оюутан:** Ж.Буянхишиг
+
+**Оюутны код:** B232270114
+
+
 F.CSA313 Программ хангамжийн чанарын баталгаа ба тест (2026 намар)
 
 Кино театрын тасалбарын үнийн логик (TicketPricing) — спецификацитай,
@@ -91,3 +96,63 @@ AFTER хэмжилтийг код болон тестийг өөрчлөхгүй
 - [PIT Before](results/pit-before.txt)
 - [PIT After](results/pit-after.txt)
 
+
+## Ашигласан орчин
+
+| Программ, хэрэгсэл | Хувилбар |
+|---|---|
+| Java OpenJDK | 17.0.20.1 |
+| Apache Maven | 3.9.12 |
+| JUnit | 5.10.2 |
+| Checkstyle Maven Plugin | 3.3.1 |
+| JaCoCo | 0.8.12 |
+| PIT | 1.16.1 |
+| Maven Surefire | 3.2.5 |
+| Үйлдлийн систем | Ubuntu 26.04 / WSL2 |
+| Encoding | UTF-8 |
+| CI | GitHub Actions |
+
+[Орчны хувилбаруудын нотолгоо](results/versions.txt)
+
+## JaCoCo хамралтын үр дүн
+
+| Үзүүлэлт | Starter | Final |
+|---|---:|---:|
+| Instruction coverage | 61/61 (100%) | 61/61 (100%) |
+| Branch coverage | 15/16 (93.75%) | 16/16 (100%) |
+| Line coverage | 18/18 (100%) | 18/18 (100%) |
+| Method coverage | 3/3 (100%) | 3/3 (100%) |
+
+- [JaCoCo Starter](results/jacoco-start.csv)
+- [JaCoCo Final](results/jacoco-fixed.csv)
+
+## Pull request болон CI
+
+| PR | Зорилго | Үр дүн |
+|---|---|---|
+| [PR #1](https://github.com/Buyka1108/lab16-sqat/pull/1) | EP/BVA тест, гурван алдааны засвар | RED → GREEN, Merged |
+| [PR #2](https://github.com/Buyka1108/lab16-sqat/pull/2) | PIT mutation testing | 100%, Merged |
+
+Main branch хамгаалалттай бөгөөд шууд push хийхэд
+GH013 алдаа гарч, өөрчлөлтийг зөвхөн PR-аар нэгтгэсэн.
+
+Review-д review-checklist.md ашигласан.
+
+## Нотолгооны файлууд
+
+| Файл | Агуулга |
+|---|---|
+| results/versions.txt | Ашигласан орчин |
+| results/mvn-verify-start.txt | Starter тестийн үр дүн |
+| results/jacoco-start.csv | Starter хамралт |
+| results/pit-start.txt | Starter mutation score |
+| results/direct-push-rejected.txt | Branch protection |
+| results/mvn-test-red.txt | 7 бүтэлгүйтсэн тест |
+| results/mvn-verify-fixed.txt | 41 амжилттай тест |
+| results/jacoco-fixed.csv | Эцсийн хамралт |
+| results/pit-before.txt | Mutation BEFORE |
+| results/pit-after.txt | Mutation AFTER |
+
+## Дүгнэлт
+
+Энэ лабораторийн ажлаар өмнөх лабораториудаар үзсэн тестийн аргуудыг нэгтгэн ашиглаж, программын алдааг илрүүлж засах дадлага хийсэн. EP болон BVA аргыг ашигласнаар оролтын утгуудыг ангилж, хязгаарын утгуудыг зөв сонгон тестлэхийн ач холбогдлыг ойлгосон. Анхны 8 тест дээр 33 шинэ тест нэмж ажиллуулахад 7 тест амжилтгүй болж, нийт 3 өөр алдаа илэрсэн. Хүүхэд болон ахмад настны тасалбарын үнийг тооцоолох насны заагийн хоёр алдааг зассан. Мөн амралтын өдрийн нэмэгдлийг 5 хувиар тооцож байсныг 20 хувь болгон зассан. Засварын дараа нийт 41 тест амжилттай ажиллаж, JaCoCo хамралт 100 хувь болсон. Анх line coverage 100 хувь байсан ч программд алдаа байсныг хараад зөвхөн хамралтын үзүүлэлтээр тестийн чанарыг бүрэн дүгнэж болохгүйг ойлгосон. PIT ашиглан тестийн чанарыг шалгахад mutation score 74 хувиас 100 хувь болж, нийт 31 mutant бүгд устсан. Мөн branch protection, CI болон code review ашиглах нь кодын өөрчлөлтийг хянах, алдаатай кодыг main branch-д нэгтгэхээс сэргийлэх ач холбогдолтойг ойлгосон. Цаашид программ хангамж тестлэхдээ зөвхөн тестийн тоо болон хамралтад бус, тестийн чанар, хязгаарын утга, бодит шаардлагыг зөв шалгаж байгаа эсэхэд анхаарна.
